@@ -1,7 +1,5 @@
 ### Software Setup Tutorial: Environment and Driver Installation
 
-This tutorial code is available at: [https://gitee.com/gwmunan/fast-livo_-reproduction](https://gitee.com/gwmunan/fast-livo_-reproduction)
-
 #### System Requirements:
 - Ubuntu 18.04
 - ROS Melodic
