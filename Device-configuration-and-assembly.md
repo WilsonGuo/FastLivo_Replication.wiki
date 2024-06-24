@@ -245,10 +245,6 @@ USB接JetsonNX的USB3.0口（传输数据和供电）
 具体可以参考：[相机指导手册](https://www.hikrobotics.com/cn2/source/vision/document/2024/4/26/%E6%B5%B7%E5%BA%B7%E6%9C%BA%E5%99%A8%E4%BA%BAUSB3.0%E5%B7%A5%E4%B8%9A%E9%9D%A2%E9%98%B5%E7%9B%B8%E6%9C%BA%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8CV3.0.0_20231021_10427.pdf)
 
 
-### Jetson接线：
-
-![输入图片说明](https://foruda.gitee.com/images/1714306338505793049/a9811625_506465.png "Screenshot from 2024-04-28 20-12-02.png")
-
 硬件连线图完整：
 ![输入图片说明](https://foruda.gitee.com/images/1714007324314286824/14984e5b_506465.jpeg "微信图片_20240425090814.jpg")
 
