@@ -173,3 +173,36 @@ The integrated navigation module only connects the GPRMC-Tx output pin to the Li
 
 - Supports multiple cameras and multiple LiDARs, with adjustable camera frequency.
 - Time synchronization precision is limited by the micro
+
+controller's clock precision but is simple and effective for real-time operation.
+- There is a power-up time error for the system since the microcontroller's second pulse starts at system power-up, causing a small power-up delay, unlike the integrated navigation's second pulse aligned with the atomic clock.
+- There is an error with the integrated navigation GPRMC absolute time because the microcontroller's second pulse starts at power-up. However, if absolute time alignment is not required, it does not affect the operation.
+
+This hardware time synchronization device can be optimized: receive GNSS signals or use an NTP server to align with absolute time, controlling the second pulse and camera trigger pulse in the absolute time domain.
+
+![Time Synchronization](https://foruda.gitee.com/images/1714007479174371712/1b00ee30_506465.png "Screenshot")
+
+Standard for successful synchronization, as shown below:
+LivoxViewer display
+![LivoxViewer Display](https://foruda.gitee.com/images/1716447552620545282/bf220451_506465.png "1716447533864.png")
+
+### Camera Wiring
+
+MV-CA013-21UC parameters:
+![MV-CA013-21UC Parameters](https://foruda.gitee.com/images/1714305434783180073/785bed0b_506465.png "Screenshot from 2024-04-28 19-56-37.png")
+
+Required cable:
+Basler camera 6-pin trigger cable, mainly for obtaining the PWM signal externally to trigger the camera.
+![Trigger Cable](https://foruda.gitee.com/images/1714305691985782521/7ded831d_506465.png "Screenshot from 2024-04-28 20-01-18.png")
+
+Where:
+- USB connects to the Jetson NX's USB 3.0 port (for data transmission and power supply)
+- Pin 2 connects to the STM32's PA1 pin to receive an external 10HZ PWM signal
+
+Pre-configure the camera using the MVS client to change the camera configuration to external hardware trigger mode.
+Refer to the [camera user manual](https://www.hikrobotics.com/cn2/source/vision/document/2024/4/26/%E6%B5%B7%E5%BA%B7%E6%9C%BA%E5%99%A8%E4%BA%BAUSB3.0%E5%B7%A5%E4%B8%9A%E9%9D%A2%E9%98%B5%E7%9B%B8%E6%9C%BA%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8CV3.0.0_20231021_10427.pdf) for details.
+
+Complete hardware wiring diagram:
+![Complete Wiring](https://foruda.gitee.com/images/1714007324314286824/14984e5b_506465.jpeg "WeChat Image_20240425090814.jpg")
+
+You can design your own mount or refer to the [official guide](https://github.com/sheng00125/LIV_handhold/tree/main).
