@@ -4,7 +4,7 @@ There are two crucial tasks before running Fast Livo:
 1. Time Synchronization
 2. Sensor Parameter Calibration
 
-These tasks significantly influence the quality of Fast Livo's final output. The tutorial code can be found at: [https://gitee.com/gwmunan/fast-livo_-reproduction](https://gitee.com/gwmunan/fast-livo_-reproduction)
+These tasks significantly influence the quality of Fast Livo's final output. 
 
 Time synchronization has been thoroughly explained in the first tutorial, utilizing a hardware synchronization method. This tutorial will guide you through the internal and external calibration of the sensors (camera and lidar).
 
