@@ -1,33 +1,31 @@
-背景
+### Background
 
-香港大学MaRS实验室非常高产且质量上乘，FAST-LIVO是他们发表在IROS 2022的工作，这是LiDAR + IMU+ 相机的多传感器融合方案。
-入选2022年度十大最佳SLAM开源算法
+The MaRS Laboratory at the University of Hong Kong is known for its prolific and high-quality research. FAST-LIVO is their work published in IROS 2022, which is a multi-sensor fusion solution combining LiDAR, IMU, and camera data. It was selected as one of the top ten best open-source SLAM algorithms of 2022.
 
-Fast-LIVO成果的一句话概况：
+#### One-Sentence Summary of Fast-LIVO Achievements:
 
-“ **一个极其高效的，抵抗各种极端退化环境，可达像素级精度，首个可以用到UAV自动导航的激光雷达-视觉-惯性里程计，并可以实时重建高精度彩色点云地图** ”
+"An extremely efficient, highly robust against various extreme degradation environments, pixel-level accuracy, the first LiDAR-visual-inertial odometry system applicable for UAV autonomous navigation, capable of real-time high-precision colored point cloud map reconstruction."
 
-Fast-Livo
+#### Fast-LIVO
 
-1. 一个紧凑的lidar惯性视觉里程计框架，它建立在两个直接且紧密耦合的里程计系统上:LIO子系统和VIO子系统。这两个子系统通过将各自的激光雷达或可视化数据与imu融合，共同估计系统状态。
-1. 一个直接高效的VIO子系统，最大限度地重用LIO子系统中构建的点云图。具体来说，地图中的点会与之前观测到的图像块关联，通过最小化直接光度误差，将点投影到新图像上来对齐其姿态（因此是完整的系统状态）。VIO子系统中的LiDAR点云重用避免了视觉特征的提取，三角化以及优化，并在测量层面上将两个传感器耦合起来。
-1. 本系统实现了开源，可以在Intel或ARM处理器上实时运行，并支持多线旋转激光雷达和具有完全不同扫描模式的新兴固态激光雷达。
+A compact LiDAR-inertial-visual odometry framework built on two direct and tightly coupled odometry systems: the LIO subsystem and the VIO subsystem. These subsystems jointly estimate the system state by fusing their respective LiDAR or visual data with the IMU.
 
-和港科大的VINS-Fusion 在原理上有些类似（LIO和VIO双系统）
+A direct and efficient VIO subsystem maximizes the reuse of the point cloud map built by the LIO subsystem. Specifically, points in the map are associated with previously observed image patches and aligned by projecting points onto new images to minimize direct photometric error (thus the complete system state). The reuse of LiDAR point clouds in the VIO subsystem avoids visual feature extraction, triangulation, and optimization, coupling the two sensors at the measurement level.
 
-Fast-Livo github开源地址，[点这里](https://github.com/hku-mars/FAST-LIVO)
+This system is open-source, capable of running in real-time on Intel or ARM processors, and supports multi-line rotating LiDAR and emerging solid-state LiDAR with entirely different scanning modes.
 
-Fast-Livo2 github开源地址，[点这里](https://github.com/hku-mars/FAST-LIVO2) 预计2024年开源
+It is conceptually similar to the VINS-Fusion from Hong Kong University of Science and Technology (HKUST) (dual LIO and VIO systems).
 
-复现节奏安排
+#### Fast-LIVO GitHub Open Source Address
 
-1. 设备配置与组装
-1. 环境搭建与驱动调试
-1. 硬件同步
-1. 多传感器标定（相机与雷达）
-1. 运行Fast-Livo
-1. 效果调优
+- [Fast-LIVO GitHub](#)
+- [Fast-LIVO2 GitHub](#) (Expected to be open-sourced in 2024)
 
+#### Replication Schedule
 
-
-
+1. Device Configuration and Assembly
+2. Environment Setup and Driver Debugging
+3. Hardware Synchronization
+4. Multi-Sensor Calibration (Camera and LiDAR)
+5. Running Fast-LIVO
+6. Performance Optimization
