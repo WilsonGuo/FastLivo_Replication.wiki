@@ -28,13 +28,8 @@ Fast-Livo2 github开源地址，[点这里](https://github.com/hku-mars/FAST-LIV
 1. 运行Fast-Livo
 1. 效果调优
 
-该教程代码地址：https://gitee.com/gwmunan/fast-livo_-reproduction
 
-![输入图片说明](https://foruda.gitee.com/images/1714307500320175006/a19930d1_506465.png "屏幕截图")
-
-
-![输入图片说明](https://foruda.gitee.com/images/1717496461026713328/d541d0e4_506465.png "wechat_2024-06-04_182035_464.png")
+![输入图片说明](https://foruda.gitee.com/images/1717556502142999981/28325a19_506465.png)
 
 
-![输入图片说明](https://foruda.gitee.com/images/1717504512179342311/6aa591f3_506465.png "wechat_2024-06-04_203425_408.png")
 
