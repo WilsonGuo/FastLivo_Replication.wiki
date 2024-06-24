@@ -1,6 +1,5 @@
 ### References
 [Official Hardware Connection Guide](https://github.com/sheng00125/LIV_handhold/tree/main)
-Tutorial Code Address: [https://gitee.com/gwmunan/fast-livo_-reproduction](https://gitee.com/gwmunan/fast-livo_-reproduction)
 
 ### Differences:
 1. Replace Avia with Mid360
