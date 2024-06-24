@@ -1,121 +1,106 @@
-这次教程我们来看软件层面，相关环境和驱动配置的安装
-（该教程代码地址：https://gitee.com/gwmunan/fast-livo_-reproduction）
-系统要求：
+### Software Setup Tutorial: Environment and Driver Installation
 
-    Ubuntu18.04 
-    ROS melodic
-  以上系统环境和ROS请自行安装
+This tutorial code is available at: [https://gitee.com/gwmunan/fast-livo_-reproduction](https://gitee.com/gwmunan/fast-livo_-reproduction)
 
-主要要做的事情：
-![输入图片说明](https://foruda.gitee.com/images/1714479809833418208/78010579_506465.png "Screenshot from 2024-04-30 20-22-57.png")
+#### System Requirements:
+- Ubuntu 18.04
+- ROS Melodic
 
-另外：
+Please ensure the above system environment and ROS are installed.
 
-![输入图片说明](https://foruda.gitee.com/images/1714479838542380663/16ad9c2a_506465.png "Screenshot from 2024-04-30 20-23-06.png")
+#### Main Tasks:
+![Main Tasks](https://foruda.gitee.com/images/1714479809833418208/78010579_506465.png "Screenshot from 2024-04-30 20-22-57.png")
 
-驱动安装：
-一、STM32固件烧录
+Additionally:
+![Additional Tasks](https://foruda.gitee.com/images/1714479838542380663/16ad9c2a_506465.png "Screenshot from 2024-04-30 20-23-06.png")
 
-[固件包地址](https://github.com/sheng00125/LIV_handhold/tree/main/stm32_timersync-open)
+### Driver Installation:
 
-可以使用Keil 打开和烧录
+#### 1. STM32 Firmware Flashing
 
-二、Mid360 驱动包
+[Firmware Package](https://github.com/sheng00125/LIV_handhold/tree/main/stm32_timersync-open)
 
-[livox_ros_driver2](https://github.com/Livox-SDK/livox_ros_driver2)
+You can use Keil to open and flash the firmware.
 
-[Livox-SDK2 ](https://github.com/Livox-SDK/Livox-SDK2)
+#### 2. Mid360 Driver Package
 
-将以上两个包下载到我们的ros工作目录下：如 livo_driver_ws/src
+- [livox_ros_driver2](https://github.com/Livox-SDK/livox_ros_driver2)
+- [Livox-SDK2](https://github.com/Livox-SDK/Livox-SDK2)
 
-```
+Download these two packages to your ROS workspace directory, for example, `livo_driver_ws/src`:
+
+```sh
 git clone https://github.com/Livox-SDK/livox_ros_driver2.git ws_livox/src/livox_ros_driver2
-```
-
-
-```
 git clone https://github.com/Livox-SDK/Livox-SDK2.git
 ```
 
-等待两个功能包下载完成：
+Wait for the packages to download completely.
 
-先编译和安装Livox-SDK2
+First, compile and install Livox-SDK2:
 
-```
-$ cd ./Livox-SDK2/
-$ mkdir build
-$ cd build
-$ cmake .. && make -j
-$ sudo make install
-```
-
-接下来编译 livox_ros_driver2：
-
-```
-$ cd ./livox_ros_driver2/
-$ source /opt/ros/melodic/setup.sh
-$ ./build.sh ROS1
+```sh
+cd ./Livox-SDK2/
+mkdir build
+cd build
+cmake .. && make -j
+sudo make install
 ```
 
-这时候，由于运行了build.sh 脚本，会编译livo_driver_ws整个目录下的功能包
-等待编译完成即可
+Next, compile livox_ros_driver2:
 
- _注意：此时不能在livo_driver_ws目录下，用catkin_make来直接编译_ 
+```sh
+cd ./livox_ros_driver2/
+source /opt/ros/melodic/setup.sh
+./build.sh ROS1
+```
 
- **另外，在测试完雷达可以正常工作后，请修改launch_ROS1/msg_MID360.launch
-将里面的xfer_format的属性值改为：1** 
+Since you ran the build.sh script, it will compile all packages under the `livo_driver_ws` directory. Wait for the compilation to complete.
 
- **因为 fast livo中使用的是livo的自定义点云数据格式，并非常规的pointcloud2格式** 
+_Note: Do not use `catkin_make` directly in the `livo_driver_ws` directory at this point._
 
- 说明：
-xfer_format 设置点云格式
-0 – 览沃 pointcloud2(PointXYZRTL) 点云格式
-1 – 览沃自定义点云数据格式
-2 – PCL库中标准 pointcloud2(pcl::PointXYZI) 点云格式
+**Additionally, after verifying the lidar is working correctly, modify `launch_ROS1/msg_MID360.launch` to change the `xfer_format` attribute value to `1`.**
 
-还有另外一处要修改或确认：
+**Fast LIVO uses a custom point cloud data format, not the conventional PointCloud2 format.**
 
+Explanation:
+- `xfer_format` sets the point cloud format.
+  - 0 – Livox PointCloud2 (PointXYZRTL) format.
+  - 1 – Livox custom point cloud data format.
+  - 2 – Standard PointCloud2 (pcl::PointXYZI) format in the PCL library.
 
-config/MID360_config.json 中
+Another area to modify or confirm:
 
-host_net_info中的IP地址
-lidar——configs中的IP地址
+In `config/MID360_config.json`, ensure the IP addresses in `host_net_info` and `lidar_configs` match. Otherwise, communication with the Mid360 will fail. The IP addresses can be checked using the Livox Viewer2 client.
 
-这两处的IP地址要对应，否则会无法与Mid360建立通讯
-地址可以通过配套的客户端 Livox Viewer2 进行查看
+#### 3. Hikvision Camera Driver Package and Configuration
 
-三、海康相机 驱动包 与配置
-由于海康相机没用提供配套的ROS驱动包，Fast Livo作者也提供了对应的ROS驱动包：
+Hikvision does not provide a ROS driver package for the camera, but the Fast LIVO author has provided a corresponding ROS driver package:
 
 [mvs_ros_pkg](https://github.com/sheng00125/LIV_handhold)
 
-但是这个是针对原NUC的X86驱动，不适合Jetson，因此无法直接使用
+However, this is for the original NUC X86 driver, which is not suitable for Jetson. Thus, it cannot be used directly.
 
-其实幸好有第三方做了对应的ROS适配，推荐使用：[HIKROBOT-MVS-CAMERA-ROS
-](https://github.com/luckyluckydadada/HIKROBOT-MVS-CAMERA-ROS)
+Fortunately, a third party has provided a corresponding ROS adaptation. It is recommended to use: [HIKROBOT-MVS-CAMERA-ROS](https://github.com/luckyluckydadada/HIKROBOT-MVS-CAMERA-ROS)
 
-[海康Camera MVS Linux SDK二次开发封装ROS packge过程记录
-](https://blog.csdn.net/weixin_41965898/article/details/116801491
-)
+Refer to the following blog for guidance: [Hikvision Camera MVS Linux SDK ROS Package Development](https://blog.csdn.net/weixin_41965898/article/details/116801491)
 
-使用起来比较简单
+It is relatively simple to use.
 
+#### 4. Fast LIVO Installation
 
-四、Fast LIVO的安装
+[Official GitHub](https://github.com/hku-mars/FAST-LIVO)
 
-[官网](https://github.com/hku-mars/FAST-LIVO)
+1. Dependencies:
 
-1.依赖库：
+PCL >= 1.6, install as per PCL installation instructions.
 
-PCL>=1.6，按照PCL安装。
+Eigen >= 3.3.4, install as per Eigen installation instructions.
 
-Eigen>=3.3.4，按照Eigen安装。
+OpenCV >= 3.2, install as per OpenCV installation instructions. (It's recommended to install OpenCV version 3.2 to avoid many issues later.)
 
-OpenCV>=3.2，按照Opencv安装。（这里建议OpenCV安装3.2版本，避免后续很多麻烦）
+2. Install Sophus
 
-2. Sophus
-
-```
+```sh
 git clone https://github.com/strasdat/Sophus.git
 cd Sophus
 git checkout a621ff
@@ -124,40 +109,30 @@ make
 sudo make install
 ```
 
-3.Vikit
+3. Install Vikit
 
-
-```
+```sh
 cd catkin_ws/src
 git clone https://github.com/uzh-rpg/rpg_vikit.git
-
 ```
 
-第二和第三点，可能会有不少问题，需要耐心解决
+Steps 2 and 3 might have several issues that need to be resolved patiently.
 
+4. Build Fast LIVO
 
-4.构建
-
-
-```
+```sh
 cd ~/catkin_ws/src
 git clone https://github.com/hku-mars/FAST-LIVO
 cd ../
 catkin_make
 source ~/catkin_ws/devel/setup.bash
-
 ```
 
-编译错误汇总：
-1.error：缺少point6D.h这个文件
-或
-fatal error: fast_livo/States.h: 没有那个文件或目录
+#### Compilation Error Summary:
+1. Error: Missing `point6D.h` file or fatal error: `fast_livo/States.h: No such file or directory`.
 
-这是因为fast livo中引用了自定义的消息体，但没有处理好引用的细节，这个问题不大，多次编译几次即可，不用改任何代码
+   This is because Fast LIVO references custom message types but does not handle the references properly. This issue is minor and can be resolved by multiple compilations without modifying any code.
 
-2.找不到livox_ros_driver
+2. Cannot find `livox_ros_driver`.
 
-因为fast livo中引用的还是livox_ros_driver第一版，而我们已经替换为livox_ros_driver2，所以在代码中做查找替换livox_ros_driver为livox_ros_driver2即可
-
-
-
+   Since Fast LIVO references the first version of `livox_ros_driver`, and we have replaced it with `livox_ros_driver2`, you need to search and replace `livox_ros_driver` with `livox_ros_driver2` in the code.
