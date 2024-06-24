@@ -4,7 +4,7 @@ Welcome to the FastLivo_Replication wiki!
 
 [2.Device configuration and assembly](https://github.com/WilsonGuo/FastLivo_Replication/wiki/Device-configuration-and-assembly)
 
-[3.Software system construction and install Driver](https://github.com/WilsonGuo/FastLivo_Replication/wiki/Software-system-construction-and--install-Driver)
+[3.Software Setup Tutorial: Environment and Driver Installation](https://github.com/WilsonGuo/FastLivo_Replication/wiki/Software-system-construction-and--install-Driver)
 
 [4.Calibration](https://github.com/WilsonGuo/FastLivo_Replication/wiki/Calibration)
 
