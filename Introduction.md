@@ -29,7 +29,5 @@ Fast-Livo2 github开源地址，[点这里](https://github.com/hku-mars/FAST-LIV
 1. 效果调优
 
 
-![输入图片说明](https://foruda.gitee.com/images/1717556502142999981/28325a19_506465.png)
-
 
 
